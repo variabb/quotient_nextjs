@@ -12,10 +12,6 @@ interface Props {
   variant?: ButtonProps["variant"];
   startIcon?: IconName;
   endIcon?: IconName;
-
-  // icon?: React.ReactNode;
-  // iconPosition?: "none" | "left" | "right" | "only";
-  // onClick?: () => void;
 }
 export function BtnUsage({
   children,
@@ -23,7 +19,7 @@ export function BtnUsage({
   variant = "outlined",
   startIcon,
   endIcon,
-}: // onClick,
+}:
 Props) {
   return (
     <Btn
@@ -32,8 +28,6 @@ Props) {
       variant={variant}
       startIcon={startIcon ? IconMap[startIcon] : undefined}
       endIcon={endIcon ? IconMap[endIcon] : undefined}
-      // iconPosition
-      // onClick={onClick}
     >
       {children}
     </Btn>
