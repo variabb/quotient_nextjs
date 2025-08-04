@@ -1,17 +1,19 @@
 import { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { BtnUsage } from "./Button";
-import {IconExample} from './IconExample'
+
 const meta = {
   component: BtnUsage,
   tags: ["autodocs"],
   argTypes: {
     startIcon: {
       description: "Іконка зліва від тексту",
+      options: ["google", "facebook", "apple", "trash", undefined],
       control: { type: "object" },
     },
     endIcon: {
       description: "Іконка справа від тексту",
-      control: { type: "object" },
+      options: ["google", "facebook", "apple", "trash", undefined],
+      control: { type: "select" },
     },
   },
 } satisfies Meta<typeof BtnUsage>; //!!
@@ -50,21 +52,21 @@ export const Borderless: Story = {
 export const WithStartIcon: Story = {
   args: {
     children: "Зліва іконка",
-    startIcon: <IconExample />,
+    startIcon: "google",
     variantType: "OutlinePrimary",
   },
 };
 export const WithEndIcon: Story = {
   args: {
     children: "Справа іконка",
-    endIcon: <IconExample />,
+    endIcon: "google",
     variantType: "OutlinePrimary",
   },
 };
 export const OnlyIcon: Story = {
   args: {
     children: null,
-    endIcon: <IconExample />,
+    endIcon: "google",
     variantType: "OutlinePrimary",
   },
 };
